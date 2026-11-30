@@ -25,10 +25,10 @@ sub run {
     #die "Invalid REPO_ID: '$repo'\n" unless $repo =~ /^[\w.-]+$/;
     #die "REPO_URL must be an http(s) URL without spaces and quotes: '$repo_url'\n" unless $repo_url =~ m{^https?://[^\s'"]+$};
 
-    script_run 'dnf install createrepo', 60;
+    script_run 'dnf install -y createrepo', 60;
     script_run 'mkdir -p /srv/repo-test';
     script_run 'cd /srv/repo-test';
-    script_run 'dnf download tree', 60;
+    script_run 'dnf download -y tree', 60;
     script_run 'createrepo_c .';
 
     step 'Предусловие. Добавление тестового репозитория' => sub {
