@@ -18,7 +18,7 @@ sub test_flags { return {fatal => 1} }
 
 sub run {
     my $package = get_var('PACKAGE') or die "PACKAGE is not set\n";
-    my $repo = get_var('TEST_REPO_ID', 'test-repo');
+    my $repo = get_var('REPO_ID', 'test-repo');
     my $timeout = get_var('PACKAGE_INSTALL_TIMEOUT', 600);
 
     # The values end up in a shell command, so accept plain names only
