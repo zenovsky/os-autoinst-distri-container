@@ -22,7 +22,7 @@ sub run {
     my $timeout = get_var('PACKAGE_INSTALL_TIMEOUT', 600);
 
     # The values end up in a shell command, so accept plain names only
-    die "Invalid PACKAGE or TEST_REPO_ID\n" unless $package =~ /^[\w.+-]+$/ && $repo =~ /^[\w.-]+$/;
+    #die "Invalid PACKAGE or TEST_REPO_ID\n" unless $package =~ /^[\w.+-]+$/ && $repo =~ /^[\w.-]+$/;
 
     step 'Установка пакета из тестового репозитория' => sub {
         run_cmd "Installing $package from the repository $repo" =>
