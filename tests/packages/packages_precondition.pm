@@ -29,7 +29,7 @@ sub run {
     script_run 'mkdir -p /srv/repo-test';
     script_run 'cd /srv/repo-test';
     script_run 'dnf download tree', 60;
-    script_run 'ccreaterepo_c .';
+    script_run 'createrepo_c .';
 
     step 'Предусловие. Добавление тестового репозитория' => sub {
         # metadata_expire=0: the repository is rebuilt by the pipeline, stale metadata must never be used
@@ -41,7 +41,7 @@ sub run {
         }
         my $args = join ' ', map { "'$_'" } @lines;
         # Overwrites the file, so a repeated run on the same machine is harmless
-        run_cmd "Writing /etc/yum.repos.d/$repo.repo (baseurl $repo_url, priority $priority)" =>
+        run_cmd "Writing /etc/yum.repos.d/$repo.repo (baseurl $repo_url, priority 1)" =>
           "printf '%s\\n' $args > /etc/yum.repos.d/$repo.repo";
     };
 
